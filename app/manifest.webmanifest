@@ -1,0 +1,27 @@
+{
+  "name": "旅人停泊的歌｜原創音樂港灣",
+  "short_name": "旅人停泊的歌",
+  "description": "新創歌手原創歌曲上傳與全功能行動音樂播放器",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1124",
+  "theme_color": "#0b1124",
+  "lang": "zh-Hant",
+  "categories": ["music", "entertainment"],
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

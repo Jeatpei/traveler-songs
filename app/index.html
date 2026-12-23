@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1124">
+  <meta name="description" content="旅人停泊的歌 — 獨立音樂人原創歌曲平台與行動 PWA 播放器。收錄 9 大港灣原創作品，支援新創歌手手機上傳、背景播放、所有播放模式、A-B 循環、睡眠定時與離線快取。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="旅人停泊的歌">
+  <title>旅人停泊的歌｜累了，就在這裡停一停</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="主導覽">
+      <div class="brand-lockup">
+        <img class="brand-icon" src="./assets/icon-192.png" alt="旅人停泊的歌燈塔圖示">
+        <div class="brand-text">
+          <div class="brand-title">旅人停泊的歌</div>
+          <span class="brand-sub">原創音樂港灣 PWA</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="explore" id="nav-desk-explore">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+          <span>探索港灣</span>
+        </button>
+        <button class="nav-item" data-tab="library" id="nav-desk-library">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span>我的歌單</span>
+        </button>
+        <button class="nav-item" data-tab="upload" id="nav-desk-upload">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>歌手上傳</span>
+        </button>
+        <button class="nav-item" data-tab="settings" id="nav-desk-settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>安裝與設定</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div id="deskCloudBadge">狀態：載入中…</div>
+        <div style="margin-top:6px;">倔強的體育老師 × 小九 · 慢沒關係，不要停</div>
+      </div>
+    </aside>
+
+    <!-- Main Stage -->
+    <main class="main-stage">
+      <!-- Mobile Top Bar -->
+      <header class="mobile-topbar">
+        <div class="brand-lockup">
+          <img class="brand-icon" src="./assets/icon-192.png" alt="旅人停泊的歌">
+          <div class="brand-text">
+            <div class="brand-title">旅人停泊的歌</div>
+            <span class="brand-sub" id="mobileSubCount">90 首原創港灣作品</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="status-dot-btn" id="cloudStatusBtn" type="button" title="查看雲端與連線狀態">
+            <span class="dot" id="cloudStatusDot"></span>
+            <span id="cloudStatusLabel">本機模式</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- ================= TAB 1: EXPLORE ================= -->
+      <section class="view-panel active" id="view-explore" aria-label="探索港灣">
+        <div class="hero-card">
+          <picture>
+            <source srcset="./assets/hero-harbor.webp" type="image/webp">
+            <img class="hero-bg" src="./assets/hero-harbor.jpg" alt="黃昏港灣燈火與停泊小船">
+          </picture>
+          <div class="hero-scrim"></div>
+          <div class="hero-content">
+            <div class="hero-kicker">倔強的體育老師 × 小九 · 新創原創音樂港灣</div>
+            <h1 class="hero-heading">旅人停泊的歌</h1>
+            <p class="hero-sub" id="heroSubtitle">累了，就在這裡停一停 · 收錄 90 首歌與九座港灣</p>
+            <div class="hero-actions">
+              <button class="btn-primary" id="heroShuffleBtn" type="button">▶ 隨機連播・一直聽</button>
+              <button class="btn-secondary" id="heroRandomBtn" type="button">🎲 隨機停泊一首</button>
+              <button class="btn-secondary" id="heroUploadJumpBtn" type="button">🎤 上傳我的創作</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily Pick -->
+        <div class="section-head">
+          <h2>今日停泊</h2>
+          <span class="section-meta" id="todayDateLabel"></span>
+        </div>
+        <div id="todayPickContainer"></div>
+
+        <!-- Moods -->
+        <div class="section-head">
+          <h2>此刻的心情</h2>
+          <span class="section-meta">點選直接開始連播</span>
+        </div>
+        <div class="h-strip" id="moodsStrip"></div>
+
+        <!-- Search & Catalog -->
+        <div class="section-head">
+          <h2>找一首歌</h2>
+          <span class="section-meta" id="catalogTotalLabel">90 首</span>
+        </div>
+
+        <div class="search-wrap">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input class="search-input" id="searchInput" type="search" placeholder="搜尋歌名、歌手、核心句、歌詞或 #標籤……" autocomplete="off">
+          <button class="search-clear" id="searchClearBtn" type="button" aria-label="清除搜尋">✕</button>
+        </div>
+
+        <div class="h-strip" id="harborFilterStrip" role="tablist" aria-label="港灣分類"></div>
+        <div class="h-strip tag-strip" id="tagFilterStrip" aria-label="熱門主題標籤"></div>
+
+        <div class="results-toolbar">
+          <span id="resultsCountLabel">找到 90 首</span>
+          <div class="results-actions">
+            <button class="btn-ghost" id="playFilteredBtn" type="button">▶ 連播目前列表</button>
+            <button class="btn-ghost" id="resetFilterBtn" type="button" style="display:none;">清除篩選</button>
+          </div>
+        </div>
+
+        <div class="song-grid" id="songGrid"></div>
+      </section>
+
+      <!-- ================= TAB 2: LIBRARY ================= -->
+      <section class="view-panel" id="view-library" aria-label="我的歌單">
+        <div class="section-head" style="margin-top:8px;">
+          <h2>我的歌單與收藏</h2>
+          <button class="btn-primary" id="newPlaylistBtn" type="button" style="padding:7px 14px;font-size:13px;">＋ 新建歌單</button>
+        </div>
+
+        <div class="segmented" id="libraryTabs" role="tablist">
+          <button class="seg-btn active" data-lib="favorites" type="button">❤️ 我喜歡的</button>
+          <button class="seg-btn" data-lib="playlists" type="button">📂 自建歌單</button>
+          <button class="seg-btn" data-lib="cached" type="button">⬇️ 離線快取</button>
+          <button class="seg-btn" data-lib="history" type="button">🕒 最近播放</button>
+          <button class="seg-btn" data-lib="uploads" type="button">🎤 新創上傳</button>
+        </div>
+
+        <div id="libraryContent" style="margin-top:14px;"></div>
+      </section>
+
+      <!-- ================= TAB 3: UPLOAD STUDIO ================= -->
+      <section class="view-panel" id="view-upload" aria-label="新創歌手上傳">
+        <div class="section-head" style="margin-top:8px;">
+          <h2>新創歌手上傳工作室</h2>
+          <span class="section-meta" id="uploadModeMeta">本機試玩模式</span>
+        </div>
+
+        <div id="uploadStatusBanner" class="notice-banner"></div>
+
+        <!-- Cloud Auth Box (shown when Supabase configured) -->
+        <div id="authCard" class="card-box" style="display:none;"></div>
+
+        <!-- Storage Quota Meter -->
+        <div id="quotaCard" class="card-box" style="display:none;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:14px;">免費 1 GB 雲端曲庫空間估算</strong>
+            <span id="quotaText" style="font-size:12.5px;color:var(--gold-bright);">0 MB / 1024 MB</span>
+          </div>
+          <div class="meter-bar"><div class="meter-fill" id="quotaFill" style="width:0%"></div></div>
+          <div class="field-hint" id="quotaHint">單檔上限 10 MB（建議 128–192 kbps MP3 / M4A），可容納約 180～200 首新創作品。</div>
+        </div>
+
+        <!-- Upload Song Form -->
+        <form id="uploadForm" class="card-box">
+          <h3>上傳原創歌曲</h3>
+          <p class="card-desc">支援 MP3、M4A、AAC、OGG（單檔 10 MB 以內），上傳後網站與所有人的手機 App 都會立刻看到並可播放。</p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="audioFileInput">選擇音檔 *</label>
+              <div class="dropzone" id="audioDropzone">
+                <input id="audioFileInput" type="file" accept="audio/mpeg,audio/mp4,audio/x-m4a,audio/aac,audio/ogg,.mp3,.m4a,.aac,.ogg" hidden>
+                <div id="audioDropLabel">🎵 點擊選擇或拖曳 MP3 / M4A 音檔（≤ 10 MB）</div>
+                <div class="field-hint" id="audioFileMeta" style="margin-top:4px;">會自動偵測歌曲長度</div>
+              </div>
+              <audio id="uploadPreviewAudio" controls style="width:100%;margin-top:8px;display:none;"></audio>
+            </div>
+
+            <div class="form-grid two-col">
+              <div class="field">
+                <label for="upTitle">歌曲名稱 *</label>
+                <input class="input" id="upTitle" type="text" maxlength="80" placeholder="例如：海邊的最後一班車" required>
+              </div>
+              <div class="field">
+                <label for="upArtist">歌手 / 創作者名稱 *</label>
+                <input class="input" id="upArtist" type="text" maxlength="60" placeholder="例如：林阿哲" required>
+              </div>
+            </div>
+
+            <div class="form-grid two-col">
+              <div class="field">
+                <label for="upHarbor">停泊的港灣分類</label>
+                <select class="select" id="upHarbor"></select>
+              </div>
+              <div class="field">
+                <label for="upCoverInput">專輯封面圖片（選填，自動壓縮）</label>
+                <input class="input" id="upCoverInput" type="file" accept="image/jpeg,image/png,image/webp">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="upQuote">一句話核心句（選填）</label>
+              <input class="input" id="upQuote" type="text" maxlength="140" placeholder="例如：就算迷路，海風也會記得你的名字">
+            </div>
+
+            <div class="field">
+              <label for="upStory">創作背後的小故事（選填）</label>
+              <textarea class="textarea" id="upStory" maxlength="1200" placeholder="這首歌是在什麼時候寫的？想送給誰？"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="upLyrics">完整歌詞（選填）</label>
+              <textarea class="textarea lyrics-area" id="upLyrics" maxlength="8000" placeholder="貼上完整歌詞，聽眾可在播放器裡邊聽邊看…"></textarea>
+            </div>
+
+            <div class="form-grid two-col">
+              <div class="field">
+                <label for="upTags">風格標籤（用空白或逗號分隔）</label>
+                <input class="input" id="upTags" type="text" placeholder="民謠 吉他 深夜 青春">
+              </div>
+              <div class="field">
+                <label for="upMeta">補充資訊（詞曲／編曲，選填）</label>
+                <input class="input" id="upMeta" type="text" placeholder="例如：詞曲：林阿哲">
+              </div>
+            </div>
+          </div>
+
+          <div class="upload-progress" id="uploadProgressWrap">
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;">
+              <span id="uploadProgressLabel">準備上傳…</span>
+              <span id="uploadProgressPct">0%</span>
+            </div>
+            <div class="meter-bar"><div class="meter-fill" id="uploadProgressBar" style="width:0%"></div></div>
+          </div>
+
+          <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn-primary" id="uploadSubmitBtn" type="submit">🚀 發布歌曲到港灣</button>
+            <button class="btn-ghost" id="uploadResetBtn" type="reset">清空表單</button>
+          </div>
+        </form>
+
+        <!-- Uploaded Songs Management -->
+        <div class="section-head">
+          <h2>已上傳的新創作品</h2>
+          <span class="section-meta" id="uploadedManageCount">0 首</span>
+        </div>
+        <div class="song-grid" id="uploadedManageList"></div>
+      </section>
+
+      <!-- ================= TAB 4: SETTINGS & PWA ================= -->
+      <section class="view-panel" id="view-settings" aria-label="安裝與設定">
+        <div class="section-head" style="margin-top:8px;">
+          <h2>安裝到手機與雲端設定</h2>
+        </div>
+
+        <!-- Install PWA Card -->
+        <div class="card-box">
+          <h3>📱 把「旅人停泊的歌」安裝成手機 App</h3>
+          <p class="card-desc">免經過 App Store / Google Play，完全免費享有全螢幕介面、鎖屏控制與離線快取。</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+            <button class="btn-primary" id="pwaInstallBtn" type="button" style="display:none;">⬇️ 立即安裝到手機主畫面</button>
+          </div>
+          <div style="font-size:13px;color:var(--ink-soft);line-height:1.75;">
+            <div><strong>iPhone（Safari）</strong>：點底部「分享 ↑」→ 往下滑點「<strong>加入主畫面</strong>」→ 完成。</div>
+            <div><strong>Android（Chrome）</strong>：點右上角「⋮」→「<strong>安裝應用程式</strong>」或「加到主畫面」。</div>
+          </div>
+        </div>
+
+        <!-- Supabase Connection Settings -->
+        <div class="card-box">
+          <h3>☁️ Supabase 免費雲端設定（歌手跨裝置上傳）</h3>
+          <p class="card-desc">在 <code>js/config.js</code> 填寫即可讓所有訪客生效；你也可以先在這裡填入測試連線（儲存在本機瀏覽器）。</p>
+          <form id="supabaseConfigForm" class="form-grid">
+            <div class="field">
+              <label for="cfgUrl">Supabase Project URL</label>
+              <input class="input" id="cfgUrl" type="url" placeholder="https://xxxxxxxxxxxx.supabase.co">
+            </div>
+            <div class="field">
+              <label for="cfgKey">Supabase Anon Public Key</label>
+              <input class="input" id="cfgKey" type="text" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...">
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn-primary" type="submit">儲存並測試連線</button>
+              <button class="btn-ghost" id="cfgClearBtn" type="button">回復本機試玩模式</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Offline Cache & Backup -->
+        <div class="card-box">
+          <h3>💾 離線音檔快取與歌單備份</h3>
+          <p class="card-desc" id="cacheStatsText">目前已離線快取 0 首歌曲（快取後重聽完全不消耗雲端流量）。</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn-secondary" id="exportBackupBtn" type="button">📤 匯出我的收藏與歌單</button>
+            <label class="btn-secondary" style="cursor:pointer;">
+              📥 匯入備份檔
+              <input id="importBackupInput" type="file" accept="application/json,.json" hidden>
+            </label>
+            <button class="btn-ghost btn-danger" id="clearCacheBtn" type="button">清除離線音檔快取</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= MINI PLAYER BAR ================= -->
+  <div class="mini-player empty" id="miniPlayer" role="region" aria-label="迷你播放器">
+    <div class="mini-progress-track"><div class="mini-progress-fill" id="miniProgressFill"></div></div>
+    <div class="mini-hit" id="miniOpenFullBtn">
+      <div class="mini-art" id="miniArt">⚓</div>
+      <div class="mini-meta">
+        <div class="mini-title" id="miniTitle">尚未播放</div>
+        <div class="mini-sub" id="miniSub">選一首歌停泊</div>
+      </div>
+    </div>
+    <div class="mini-controls">
+      <button class="mini-play-btn" id="miniPlayBtn" type="button" aria-label="播放或暫停">▶</button>
+      <button class="icon-btn" id="miniNextBtn" type="button" aria-label="下一首">⏭</button>
+      <button class="icon-btn" id="miniQueueBtn" type="button" aria-label="待播佇列">☰</button>
+    </div>
+  </div>
+
+  <!-- ================= MOBILE BOTTOM NAV ================= -->
+  <nav class="bottom-nav" aria-label="行動版導覽">
+    <button class="nav-item active" data-tab="explore" id="nav-mob-explore" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+      <span>探索</span>
+    </button>
+    <button class="nav-item" data-tab="library" id="nav-mob-library" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <span>歌單</span>
+    </button>
+    <button class="nav-item" data-tab="upload" id="nav-mob-upload" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      <span>上傳</span>
+    </button>
+    <button class="nav-item" data-tab="settings" id="nav-mob-settings" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>設定</span>
+    </button>
+  </nav>
+
+  <!-- ================= FULL-SCREEN PLAYER SHEET ================= -->
+  <div class="full-player" id="fullPlayer" role="dialog" aria-modal="true" aria-label="全螢幕音樂播放器">
+    <div class="fp-inner">
+      <div class="fp-header">
+        <button class="icon-btn" id="fpCloseBtn" type="button" aria-label="收合播放器">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="segmented" role="tablist">
+          <button class="seg-btn active" id="fpTabArt" type="button">封面</button>
+          <button class="seg-btn" id="fpTabLyrics" type="button">歌詞與故事</button>
+        </div>
+        <button class="icon-btn" id="fpQueueBtn" type="button" aria-label="打開待播佇列">☰</button>
+      </div>
+
+      <div class="fp-stage">
+        <div class="fp-art-pane" id="fpArtPane">
+          <div class="fp-art-wrap" id="fpArtWrap">
+            <span id="fpArtEmoji">⚓</span>
+            <svg class="fp-wave-svg" viewBox="0 0 400 80" preserveAspectRatio="none">
+              <path d="M0,45 Q100,10 200,45 T400,45 L400,80 L0,80 Z" fill="#f7efdd"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="fp-lyrics-pane" id="fpLyricsPane">
+          <div class="lyrics-tools">
+            <button class="btn-ghost" id="lyricsSmallerBtn" type="button">A-</button>
+            <button class="btn-ghost" id="lyricsLargerBtn" type="button">A+</button>
+            <button class="btn-ghost" id="lyricsCopyBtn" type="button">📋 複製歌詞</button>
+          </div>
+          <p class="lyrics-quote" id="fpQuote"></p>
+          <p class="lyrics-story" id="fpStory"></p>
+          <pre class="lyrics-text" id="fpLyricsText"></pre>
+        </div>
+      </div>
+
+      <div class="fp-track-meta">
+        <div style="min-width:0;flex:1;">
+          <h2 class="fp-title" id="fpTitle">尚未播放</h2>
+          <div class="fp-artist" id="fpArtist">旅人停泊的歌</div>
+        </div>
+        <div class="fp-quick-actions">
+          <button class="icon-btn" id="fpFavBtn" type="button" title="收藏歌曲">♡</button>
+          <button class="icon-btn" id="fpAddPlBtn" type="button" title="加入歌單">＋</button>
+          <button class="icon-btn" id="fpCacheBtn" type="button" title="離線快取">⬇</button>
+          <button class="icon-btn" id="fpShareBtn" type="button" title="分享這首歌">↗</button>
+        </div>
+      </div>
+
+      <!-- Seek -->
+      <div class="seek-block">
+        <div class="seek-slider-wrap">
+          <div class="ab-marker-bar" id="abMarkerBar"></div>
+          <input class="range-slider" id="fpSeek" type="range" min="0" max="1000" value="0" aria-label="播放進度">
+        </div>
+        <div class="seek-times">
+          <span id="fpCurTime">0:00</span>
+          <span id="fpQueuePos" style="color:var(--gold-bright);"></span>
+          <span id="fpDurTime">0:00</span>
+        </div>
+      </div>
+
+      <!-- Main Transport -->
+      <div class="transport-row">
+        <button class="skip-btn" id="fpBack15Btn" type="button" title="倒退 15 秒">-15s</button>
+        <button class="icon-btn" id="fpPrevBtn" type="button" aria-label="上一首" style="width:44px;height:44px;font-size:20px;">⏮</button>
+        <button class="fp-play-big" id="fpPlayBtn" type="button" aria-label="播放或暫停" style="font-size:24px;">▶</button>
+        <button class="icon-btn" id="fpNextBtn" type="button" aria-label="下一首" style="width:44px;height:44px;font-size:20px;">⏭</button>
+        <button class="skip-btn" id="fpFwd15Btn" type="button" title="快進 15 秒">+15s</button>
+      </div>
+
+      <!-- Full Mode & Utility Controls -->
+      <div class="player-tools-grid">
+        <button class="tool-pill" id="fpModeBtn" type="button">
+          <span id="fpModeIcon">🔁</span>
+          <strong id="fpModeLabel">列表循環</strong>
+        </button>
+        <button class="tool-pill" id="fpSpeedBtn" type="button">
+          <span>⚡</span>
+          <strong id="fpSpeedLabel">1.0x</strong>
+        </button>
+        <button class="tool-pill" id="fpABBtn" type="button">
+          <span>🔂</span>
+          <strong id="fpABLabel">A-B 循環</strong>
+        </button>
+        <button class="tool-pill" id="fpSleepBtn" type="button">
+          <span>🌙</span>
+          <strong id="fpSleepLabel">睡眠定時</strong>
+        </button>
+      </div>
+
+      <!-- Volume -->
+      <div class="volume-row">
+        <button class="icon-btn" id="fpMuteBtn" type="button" aria-label="靜音" style="width:30px;height:30px;">🔊</button>
+        <input class="range-slider" id="fpVolume" type="range" min="0" max="100" value="90" aria-label="音量">
+        <button class="btn-ghost" id="fpStopBtn" type="button" style="padding:4px 10px;font-size:12px;">⏹ 停泊</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= QUEUE DRAWER ================= -->
+  <div class="drawer-backdrop" id="queueDrawer" role="dialog" aria-modal="true" aria-label="待播佇列">
+    <div class="drawer-sheet">
+      <div class="drawer-head">
+        <h3 id="queueDrawerTitle">待播佇列（0 首）</h3>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="btn-ghost" id="queueShuffleNowBtn" type="button" style="font-size:12px;">🔀 洗牌</button>
+          <button class="icon-btn" id="queueCloseBtn" type="button">✕</button>
+        </div>
+      </div>
+      <div class="drawer-body" id="queueListBody"></div>
+    </div>
+  </div>
+
+  <!-- ================= SLEEP TIMER & PLAYLIST MODAL ================= -->
+  <div class="drawer-backdrop" id="actionModal" role="dialog" aria-modal="true" aria-label="操作選單">
+    <div class="drawer-sheet">
+      <div class="drawer-head">
+        <h3 id="actionModalTitle">選項</h3>
+        <button class="icon-btn" id="actionModalClose" type="button">✕</button>
+      </div>
+      <div class="drawer-body" id="actionModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
