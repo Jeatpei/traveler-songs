@@ -2,8 +2,8 @@
  "site": {
   "title": "旅人停泊的歌",
   "subtitle": "累了，就在這裡停一停",
-  "audioBaseUrl": "https://github.com/Jeatpei/traveler-songs/releases/download/v1.0.0/",
-  "note": "加歌只加一筆 songs＋放音檔到 assets/；新港灣在 harbors 加一筆即可，分類自動生成。audioUrl 可改完整網址（Releases/R2）。"
+  "audioBaseUrl": "assets/",
+  "note": "加歌只加一筆 songs＋放音檔到 assets/；新港灣在 harbors 加一筆即可，分類自動生成。"
  },
  "harbors": [
   {
